@@ -1,0 +1,25 @@
+NanoJava 3DS Mascot Capsule profiling and keypad fix
+
+Install over the existing /3ds/NanoJavaM3G installation. This build
+moves both entire keypad toggle sprites and their touch area from
+y=152 to y=136. Hold-to-exit digits still start at y=182.
+
+Galaxy on Fire 3D uses Mascot Capsule v3. Select 240x320 and play
+through to flight. Remain in flight for at least 20 seconds, then
+exit and keep /3ds/NanoJavaM3G/probe.log. The "Mascot profile" lines
+summarize approximately 10-second windows with target releases, batch
+and primitive counts and elapsed sorting, raster and compositing times.
+Raster time includes primitive dispatch and preparation in the raster
+path. The counters do not measure display FPS or cover all game work.
+
+The supplied LM-Bomberman3D-6110-N82-N95-CZ-1-0-3.jar uses M3G.
+The comparison hardware log ran it in software M3G mode. Enable
+GPU Mode in that title's Game Config to test the existing M3G path.
+Mascot Capsule still uses software rendering in this probe.
+
+A Mascot GPU prototype can reuse Citro3D target and transfer code,
+but should consume Mascot's own sorted projected primitives. Begin
+with opaque and color-keyed textured triangles, preserving draw
+order. Palette lighting, blending, sprites and 2D compositing require
+separate visual checks. The hardware profile will help establish
+how much time a raster-only GPU path could save.

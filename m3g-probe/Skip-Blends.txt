@@ -1,0 +1,16 @@
+NanoJava M3G Skip Blends Test
+
+Extract to the SD card root over the experimental NanoJavaM3G launcher.
+The included skip-blends.flag omits unsupported blend-mode mesh draws
+on eligible GPU targets before preparing their geometry. The draw makes
+no color or depth writes. Correctly supported replacement and ordinary
+alpha draws still use their usual path. Some shadows, lights and surface
+details may disappear in this mode. This is not frame skipping.
+
+Ensure software.flag is absent. Accept Undercover's tutorial with the
+Left Softkey, then compare the same section. Press ZL + ZR and preserve
+probe.log. The M3G summaries include omitted draw counts.
+
+skip-blends.flag takes precedence over fast-alpha.flag. Remove the former
+to return to Fast Alpha if the latter is present. Remove both for standard
+blend handling. Restart the launcher after changing flags.

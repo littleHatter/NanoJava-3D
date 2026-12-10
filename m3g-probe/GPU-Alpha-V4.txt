@@ -1,0 +1,13 @@
+NanoJava M3G GPU Game Probe v4
+
+Extract the 3ds directory over the existing experimental NanoJavaM3G
+launcher. Leave software.flag absent and use 240x320. Run M3G Smoke Test
+first. Expect M3G checks passed and look in probe.log for
+PASS translucent red over existing MIDP blue. Then try the relevant
+Undercover effects. Preserve /3ds/NanoJavaM3G/probe.log before restarting.
+
+v4 composites GPU source-over alpha with the existing MIDP pixels.
+Additive and destination-modulating blend modes, group alpha, and
+alpha-sensitive replacement draws use the software renderer.
+GPU and software depth buffers remain separate. Additional CPU fallback
+work can reduce speed. This build does not target performance.

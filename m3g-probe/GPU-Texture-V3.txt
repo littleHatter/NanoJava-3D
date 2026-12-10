@@ -1,0 +1,10 @@
+NanoJava M3G GPU Game Probe v3
+
+Copy the included 3ds folder to the SD card root to update the existing
+NanoJavaM3G launcher. Leave software.flag absent and run M3G Texture Check
+at 240x320. Expect PASS 8/8 texture samples. Then try Undercover at the
+same resolution and check whether the game textures are now recognizable.
+
+v3 corrects the vertical GPU texture coordinate. The prior hardware
+test returned each texture's correct palette with the two rows swapped.
+The game renderer otherwise uses the v2 pipeline.

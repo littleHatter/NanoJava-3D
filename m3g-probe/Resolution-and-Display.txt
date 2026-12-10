@@ -1,0 +1,15 @@
+NanoJava M3G Resolution and Display Test
+
+Extract over the experimental NanoJavaM3G installation. This build uses
+native triangle sorting and omits unsupported blends when the included
+skip-blends.flag is present. The experimental mesh culler was reverted.
+
+Choose 176x208 for the N70 edition of Need for Speed Undercover and
+240x320 for the 5320 edition. Start the tutorial with Left Softkey.
+The keypad display toggle switches between 1:1 and aspect-preserving
+fit to the upper screen. Fit presents 176x208 as 203x240.
+
+Exit with ZL + ZR. The diagnostic log in /3ds/NanoJavaM3G/probe.log
+records the active GPU canvas dimensions, passes and omitted draws.
+Canvas sizes beyond the 256x512 GPU target use software M3G rendering.
+Use your own copy of each JAR in /3ds/NanoJavaM3G/Games.

@@ -1,0 +1,17 @@
+NanoJava M3G Fast Alpha Comparison
+
+Extract 3ds onto the SD card root over the experimental NanoJavaM3G
+launcher. The included fast-alpha.flag enables the approximation.
+Ensure software.flag is absent. Accept the Undercover tutorial with
+the Left Softkey and compare the same stretch against standard mode.
+
+To run the comparable standard GPU mode, remove fast-alpha.flag and
+restart the app. Exit a game with ZL + ZR and preserve probe.log before
+restarting. Look for M3G approximated blend draws in the exit totals
+and M3G fallback raster ms during the tutorial.
+
+Fast alpha sends eligible additive and destination-modulation draws to
+the GPU as ordinary source-over alpha. Opaque replacement, existing
+source-over draws, depth flags and alpha tests retain their normal
+handling. Other software fallbacks still apply. Some effects can look
+darker, flatter or otherwise incorrect. No frame skipping is enabled.

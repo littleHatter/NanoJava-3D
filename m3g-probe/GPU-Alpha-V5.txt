@@ -1,0 +1,24 @@
+NanoJava M3G GPU Game Probe v5
+
+Extract the 3ds directory to the SD card root over the existing
+NanoJavaM3G launcher. The launcher and its synthetic tests are included.
+Existing game JARs, settings and saves remain in the same directories.
+
+To check rendering, leave software.flag absent and run M3G Smoke Test
+and M3G Texture Check at 240x320. Then try the Undercover tutorial.
+Record whether the car, buildings and roadside props appear alongside
+the previously corrected shadows and lights. Keep probe.log if any
+geometry is still missing. This build makes no performance claim.
+
+Replacement draws can use GPU textures stored as RGBA even if the
+material is opaque. The GPU creates opaque coverage for unmasked replace
+draws. Positive alpha thresholds retain texture alpha for cutout tests.
+Source-over blending remains enabled. Additive, modulating and group
+alpha modes still use software. Separate GPU and software depth buffers
+remain a limitation on mixed scenes.
+
+Y opens the per-game button mapping from the launcher. Volume sets the
+master output gain. SFX adjusts non-MIDI samples and generated tones before
+the master gain. Both range from 0 to 300 percent. A saves and B cancels.
+Existing controls files default SFX to 100 percent. The authored keypad
+toggle is just above the exit icon at the bottom left.

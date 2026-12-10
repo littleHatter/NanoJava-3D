@@ -1,0 +1,12 @@
+NanoJava M3G profiling build
+
+Extract the 3ds folder to the SD card root. This updates the experimental
+NanoJavaM3G application and reuses its JARs and per-game settings.
+Run Undercover, enter the tutorial, wait until the road and car appear,
+then leave gameplay running for at least 20 seconds. Use ZL + ZR to exit.
+Keep /3ds/NanoJavaM3G/probe.log before restarting the application.
+
+The profile logs scheduler slices and their rounded elapsed milliseconds by
+Java call stack at the beginning of each slice. Lines appear about every ten
+seconds and at clean exit. Short operations that begin and end within one
+slice may be classified under their caller. This is a diagnostic build.

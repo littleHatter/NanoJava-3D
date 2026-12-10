@@ -1,0 +1,45 @@
+NanoJava M3G GPU Game Probe v2
+
+Extract the 3ds directory to the SD card root. This replaces the
+experimental NanoJavaM3G launcher and its synthetic M3GSmoke.jar.
+It reuses the existing Games, saves and settings. The standard NanoJava
+launcher is separate. This package contains no commercial JAR.
+
+GPU RUN
+* Leave /3ds/NanoJavaM3G/software.flag absent.
+* Start NanoJava M3G GPU. Run the M3G Smoke Test at 240x320 first.
+  Its texture/depth test should pass and the log should show GPU triangles.
+* Select your Undercover JAR at 240x320, accept the tutorial, and time
+  from accepting it until the car and road render and respond to input.
+  Once there, drive for about 20 seconds. Note flicker, missing surfaces,
+  depth ordering and HUD problems. Press ZL + ZR to exit the session.
+* Preserve /3ds/NanoJavaM3G/probe.log before restarting the launcher.
+
+SOFTWARE RUN
+* Create an empty /3ds/NanoJavaM3G/software.flag file and restart.
+* Repeat the same tutorial with the same JAR and resolution. Keep its
+  log separately. Remove software.flag to re-enable the GPU path.
+
+The GPU path is experimental. It handles textured and untextured
+triangles on 240x320 MIDP Graphics targets. Unsupported textures and
+other targets use software. Sprites and fallback draws can break shared
+depth across a flush. Fog, multiple texture stages, and several blend
+modes are approximate or missing in this build. The readback uses RGBA8
+to preserve coverage over the MIDP background. The standalone probe's
+paired RGB565 conversion is not used in this alpha-aware path.
+
+GPU triangle counts confirm that hardware received geometry.
+Target-release intervals are reported for both modes. A release is not
+necessarily a presented game frame. Time to first playable frame should
+be recorded by observation. Existing logs are overwritten at next launch.
+
+Changes in v2
+* Compact texture and UV slots together when a material skips a texture stage.
+* Submit triangles directly from VM arrays, with no Java packing loop.
+* Keep the GPU depth buffer across partial compositing flushes and apply
+  depth bias. A software draw still has a separate depth buffer.
+* Log cumulative GPU submission and readback time and software fallback
+  counts. These totals measure renderer work, not displayed frame rate.
+
+If you only have time for one pass, send the v2 GPU probe.log and a
+tutorial screenshot showing whether the texture corruption persists.

@@ -1,0 +1,19 @@
+NanoJava M3G Queue and Pacing Profile
+
+Extract over the experimental NanoJavaM3G installation. The included
+skip-blends.flag enables the hardware-tested visual mode. Run Undercover
+at 240x320 and accept the tutorial with the Left Softkey. Play the same
+stretch, then exit with ZL + ZR. Preserve probe.log before restarting.
+
+M3G queue slices/ms separates insertion sorting from the dispatch loop.
+Triangle sorting is still included in the M3G geometry line. Scheduler
+samples are approximate. Work completed within a slice may be attributed
+to its caller.
+
+M3G post-GPU release intervals reports median, p95 and worst elapsed
+milliseconds between target releases after the first GPU pass. The
+median and p95 histogram caps at 4096 ms. Worst is uncapped. Release
+intervals measure M3G pacing and do not directly measure displayed FPS.
+
+This build adds instrumentation and preserves the Skip Blends rendering
+path. There is no frame-skipping or queue algorithm change.

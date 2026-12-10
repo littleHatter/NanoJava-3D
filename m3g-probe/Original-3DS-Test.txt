@@ -1,0 +1,22 @@
+NanoJava 3D | Original 3DS memory test
+
+Install over /3ds/NanoJavaM3G. The Java heap on Original 3DS is now
+12 MiB. New 3DS still uses 16 MiB. This is a test build for Original
+3DS validation.
+
+Undercover N70 at 176x208 with GPU Mode: accept the tutorial and
+enter the race. RC1's 8 MiB heap was fragmented during a 16 KiB
+allocation. Original 3DS-mode Azahar reproduced the failure and
+the 12 MiB build reached the race using the same scripted input.
+Confirm on hardware and keep probe.log after the run.
+
+Sonic Unleashed: the hardware log recorded GPU triangles and no
+uncaught exception even though scenery was missing. If it persists,
+compare the same scene with GPU Mode on and off. This build does
+not include a targeted fix for that rendering problem.
+
+Hold Exit on the touch screen to return to the picker. The Homebrew
+Launcher name remains NanoJava 3D. Game data and settings are separate.
+
+Build from source with JDK 8 and devkitPro's devkitARM, libctru,
+Citro3D and Picasso. Set DEVKITPRO and run make -C platform/3ds.

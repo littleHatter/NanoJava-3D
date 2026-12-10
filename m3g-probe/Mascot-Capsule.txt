@@ -1,0 +1,26 @@
+NanoJava 3DS unified graphics probe
+
+This build boots MIDP, JSR-184 M3G and Mascot Capsule Micro3D v3
+applications through the same JAR picker. The Java class loader resolves
+the APIs a game references. Mascot Capsule uses the software renderer.
+The Game Config GPU Mode checkbox controls only the M3G GPU path.
+
+Install 3ds/NanoJavaM3G/NanoJavaM3G.3dsx over the existing installation.
+Place your copy of Galaxy_On_Fire_3D-7756.jar in
+/3ds/NanoJavaM3G/Games and choose the 240x320 canvas. Select
+"Neues Spiel starten" and follow the game prompts. Default mappings
+include A for Fire, Start for Left Softkey and B for Right Softkey.
+Confirm the animated title model, opening dialogue portraits and
+flight rendering and controls. Exit with ZL+ZR and retain probe.log.
+The first rendered batch logs "Mascot Capsule v3: rendering first batch".
+
+The MascotME 1.1.1 donor is rmn20/MascotME revision
+6cf53aadbbd5038d17059adef79afb416bd92b31, under the MIT license.
+NanoJava supplies MIDP framebuffer dimensions and clip/translation
+handling for the software renderer. JPEG support for MIDP images uses
+the JPEG-only stb_image v2.18 decoder. Game archives are separate.
+
+Build with JDK 8, a host C compiler and devkitPro's devkitARM, libctru,
+Citro3D and Picasso installed. Set DEVKITPRO to the devkitPro prefix
+and run make -C platform/3ds from this source root. The unified
+class library builds automatically. Output is build/3ds/NanoJava.3dsx.

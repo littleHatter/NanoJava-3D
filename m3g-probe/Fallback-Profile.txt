@@ -1,0 +1,13 @@
+NanoJava M3G Fallback Profile
+
+Extract the 3ds directory over the experimental NanoJavaM3G launcher.
+Use 240x320, leave software.flag absent, and accept Undercover's tutorial
+with the Left Softkey. Play the same section used for earlier timings.
+Use ZL + ZR to exit so the totals are written. Preserve
+/3ds/NanoJavaM3G/probe.log before restarting.
+
+M3G fallback raster ms samples time in each software raster path every
+10 seconds. The closing M3G fallback draws line counts draw attempts.
+The target category includes draws without an eligible GPU target.
+This is a profiling build based on the Native Geometry probe.
+It does not skip frames or alter game timing.

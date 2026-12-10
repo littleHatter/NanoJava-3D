@@ -1,0 +1,30 @@
+NanoJava 3D | Mascot Capsule GPU probe
+
+Extract the 3ds folder onto the SD card over the existing installation.
+The Homebrew Launcher entry is NanoJava 3D and uses the supplied cup
+artwork. The folder remains /3ds/NanoJavaM3G so existing Games, Config,
+RMS saves and probe.log paths can be reused.
+
+Select Galaxy on Fire 3D at 240x320. To test, enable GPU Mode in the
+game's Config and fly the same stretch for 20-30 seconds. Hold the on-screen Exit button for three seconds, then copy probe.log before starting a second run with GPU Mode
+disabled. Check textured scenery, transparent cutouts and the HUD.
+
+GPU Mode batches consecutive eligible Mascot Capsule triangles with
+the same texture and clip. It uses nearest-neighbor affine texturing,
+palette expansion and an alpha test for color-key textures. The existing
+sorted draw order is kept. Eligible materials are opaque, unlit or
+flat-lit textured polygons. Other draws still use software, with the GPU
+target composited before each software run to preserve draw ordering.
+
+'Mascot GPU final' reports accelerated triangles, transfers, submission
+and transfer time. Transfer time includes GPU completion wait, readback
+and CPU compositing. 'Mascot profile' reports CPU-side per-window
+statistics. Its raster timing includes waits and readback inside the
+GPU path, so do not add the transfer time to that value.
+Azahar can verify execution and inspect visuals. Performance and flight
+visuals on the console are the remaining A/B check.
+
+Build with JDK 8, a host C compiler and devkitPro including devkitARM,
+libctru, Citro3D and Picasso. Set DEVKITPRO, then run
+make -C platform/3ds
+The output is build/3ds/NanoJava.3dsx.

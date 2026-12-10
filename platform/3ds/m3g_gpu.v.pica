@@ -1,0 +1,10 @@
+.out position position
+.out texcoord texcoord0
+.out color color
+
+.proc main
+    mov position, v0
+    mov texcoord, v1
+    mov color, v2
+    end
+.end

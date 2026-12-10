@@ -1,0 +1,12 @@
+NanoJava M3G Native Geometry Probe
+
+Extract the 3ds directory over the existing experimental installation.
+Use 240x320 and leave software.flag absent for Undercover. Accept the
+tutorial with the Left Softkey (Start on the default generic mapping).
+Compare the same tutorial section against v5, and preserve probe.log
+before restarting. The log includes transform, lighting, triangle
+preparation, sorting, and rasterization samples. These scheduler samples
+are approximate. Target releases are not a displayed FPS counter.
+
+The native transform loop processes the same matrix math and retains
+the v5 renderer. The Smoke Test exercises transform and draw behavior.

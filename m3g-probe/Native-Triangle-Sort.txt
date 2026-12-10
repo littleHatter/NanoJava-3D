@@ -1,0 +1,15 @@
+NanoJava M3G Native Triangle Sort Test
+
+Extract over the experimental NanoJavaM3G installation. Skip Blends is
+enabled by the included flag. At 240x320, accept Undercover's tutorial
+with the Left Softkey and play the same stretch as the Queue Profile
+test. Exit with ZL + ZR and preserve probe.log.
+
+The updated sorter operates on each mesh's prepared triangle list.
+It keeps equal-depth triangles in input order, uses native insertion
+sort for small batches, and uses stable merge sort for larger batches.
+The Java sorter remains available if native sorting cannot handle a list.
+
+Compare M3G post-GPU release intervals (median, p95, worst) with the
+Queue Profile build. A target release need not be a displayed frame.
+No frame skipping or blend-mode changes are included.

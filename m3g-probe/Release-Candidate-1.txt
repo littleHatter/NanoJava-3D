@@ -1,0 +1,24 @@
+NanoJava 3D | Release candidate 1
+
+Extract the 3ds folder onto the SD card. The Homebrew Launcher title
+is NanoJava 3D. The installed path remains /3ds/NanoJavaM3G, including
+Games, Config, RMS saves, soundfont.sf2 and probe.log. Game JARs are
+supplied separately.
+
+A launches the selected title, X opens Resolution, and Y opens Game
+Config. B leaves the picker. To return from a running game, hold the
+on-screen Exit button for three seconds. ZL and ZR can be mapped as game
+inputs. Diagnostics are written to probe.log. A failed game returns
+to the picker with a status message.
+
+Standard MIDP, M3G and Mascot Capsule v3 use one launcher. Per-game GPU
+Mode accelerates supported M3G and Mascot Capsule draws, and software
+fallbacks handle other draws. Some M3G effects use skipped blends in
+GPU Mode. Galaxy on Fire 3D flight improved in the hardware comparison
+and its title-menu performance still varies. A MIDI cue in that game
+has failed to load in testing.
+
+To build, use JDK 8, a host C compiler and devkitPro's devkitARM,
+libctru, Citro3D and Picasso. Set DEVKITPRO and run:
+    make -C platform/3ds
+The output is build/3ds/NanoJava.3dsx.

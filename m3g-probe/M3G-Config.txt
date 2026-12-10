@@ -1,0 +1,29 @@
+NanoJava M3G per-game GPU configuration
+
+Extract over the existing /3ds/NanoJavaM3G installation. Select a JAR,
+open Game Config with Y, then tap GPU Mode or press Y. A saves and B
+cancels. The same option is available from the in-game Game Config
+button. A mid-game change applies at the next M3G render target bind.
+
+GPU Mode defaults to off for new and existing game configurations.
+Existing button mappings and audio gains load as before. The GPU
+setting is saved in the same per-game controls CFG. Previous GPU flags
+are ignored. GPU Mode enables the GPU path with unsupported blends
+omitted when applicable. Software mode keeps shared native geometry
+optimizations and uses the software rasterizer.
+
+The renderer pads eligible Graphics render targets to power-of-two
+dimensions, up to 512x512. Larger targets, Image2D targets, and
+unsupported draws use software. The GPU logs its target and canvas
+dimensions, omitted blends and fallback categories. Use these counters
+to distinguish a GPU test from a run using the software fallback.
+
+For a hardware A/B, use the same JAR, resolution and scene. In Undercover,
+start the tutorial with Left Softkey. Compare the car, track, HUD and
+pacing. Some effects may be absent in GPU Mode due to skipped blends.
+Exit with ZL+ZR and preserve probe.log before relaunching the application.
+
+The ARM build and desktop M3G smoke suite passed. Azahar exercised saved
+GPU mode and Undercover gameplay in portrait and landscape, cancelling
+a config edit, and software fallback with a 640x480 Graphics target.
+Hardware timing and full M3G conformance remain unverified.
