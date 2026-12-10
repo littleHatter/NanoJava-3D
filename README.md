@@ -1,4 +1,4 @@
-# NanoJava 3D v1.1
+# NanoJava 3D
 ![alt text](https://github.com/littleHatter/NanoJava-3D/blob/main/screen.png "Sonic Runners Adventure on 3DS") 
 
 
