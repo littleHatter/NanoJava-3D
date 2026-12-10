@@ -15,6 +15,8 @@ M3G and Mascot Capsule v3 support is experimental. GPU Mode accelerates supporte
 
 Optional SoundFont support looks for `/3ds/NanoJavaM3G/soundfont.sf2`; ensure the soundfont is 8MB or under. Diagnostics are written to `probe.log` if needed.
 
+An optional .CIA file is also included in case one prefers launching it from the Home Menu.
+
 ## Hardware
 
 The Java heap is 12 MiB on Original 3DS and 16 MiB on New 3DS. Demanding 3D scenes can run slower on Original 3DS. Overall, performance can be very spotty in 3D apps and forking and improving this release is highly encouraged.
